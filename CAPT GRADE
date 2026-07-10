@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DDT Curriculum Tracker - Samsung Galaxy Concept</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts: Inter for EN, Sarabun & K2D for TH (inspired by design system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=K2D:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#00C473', // Vibrant Emerald from the design spec
+              dark: '#00A35F',
+              light: '#E6FFF4',
+              slate: '#1E293B',
+              darkbg: '#0F172A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Sarabun', 'sans-serif'],
+            display: ['K2D', 'Sarabun', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Inter', 'Sarabun', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #0F172A; /* High-end workspace background */
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* iOS & Android smooth transitions */
+    .view-container {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px rgba(0, 196, 115, 0.4);
+    }
+    
+    /* Device Aspect Ratio Scaling for Desktop Previewers */
+    @media (min-width: 640px) {
+      .samsung-frame {
+        width: 390px;
+        height: 844px;
+        border-radius: 40px;
+        border: 10px solid #334155;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      }
+    }
+  </style>
+</head>
+<body class="h-full flex items-center justify-center p-0 sm:p-4 overflow-hidden">
+
+  <!-- Simulated Samsung Outer Shell (Renders Frame only on Desktop, disappears natively on actual phones) -->
+  <div class="samsung-frame w-full h-full bg-[#0F172A] relative flex flex-col overflow-hidden sm:ring-4 sm:ring-slate-700/50">
+    
+    <!-- Samsung Punch-Hole Camera & Status Bar (Hidden on actual phones, renders for desktop simulation) -->
+    <div class="hidden sm:flex absolute top-0 inset-x-0 h-9 bg-[#0F172A] z-50 justify-between items-center px-6 text-white text-xs select-none pointer-events-none">
+      <div class="flex items-center space-x-1">
+        <span class="font-bold">11:32</span>
+        <i data-lucide="bell" class="w-3.5 h-3.5 text-emerald-400"></i>
+      </div>
+      <!-- Center Hole punch camera -->
+      <div class="w-3.5 h-3.5 bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-2.5"></div>
+      <div class="flex items-center space-x-1.5">
+        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <div class="flex items-center space-x-0.5">
+          <span class="text-[9px] font-semibold">98%</span>
+          <i data-lucide="battery" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Screen Area -->
+    <div class="w-full h-full bg-[#FAFBFD] sm:pt-9 flex flex-col relative overflow-hidden rounded-[inherit]">
+      
+      <!-- ==================== VIEW 0: WELCOME SCREEN ==================== -->
+      <div id="view-welcome" class="view-container absolute inset-0 z-50 bg-[#0F172A] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
+        <div class="flex-1 flex flex-col justify-center items-center text-center space-y-6 mt-10">
+          
+          <!-- Animated Brand Symbol (With user A+ Grade logo) -->
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-[#00C473] to-emerald-400 opacity-60 blur-xl animate-pulse"></div>
+            <div class="relative bg-white p-5 rounded-[2rem] glow-emerald border border-emerald-500/20 w-32 h-32 flex items-center justify-center">
+              <img src="image_0c833e.png" alt="DDT Grade A+ Logo" class="w-24 h-24 object-contain" onerror="this.src='https://placehold.co/150x150/ffffff/e11d48?text=A%2B'">
+            </div>
+          </div>
+
+          <!-- Brand Typography -->
+          <div class="space-y-3">
+            <span class="text-[10px] font-extrabold tracking-widest text-[#00C473] uppercase font-display bg-emerald-950/80 px-3.5 py-1.5 rounded-full border border-emerald-500/20">Faculty of Digital Technology</span>
+            <h1 class="text-3xl font-black tracking-tight text-white font-display">DDT TRACKER</h1>
+            <p class="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
+              สเปซวิเคราะห์แผนเรียน คาดการณ์เกียรตินิยม และบริหารหลักสูตรออกแบบดิจิทัลและเทคโนโลยี มหาวิทยาลัยศรีปทุม
+            </p>
+          </div>
+
+          <!-- Quick Stats Preview Mockup Widget -->
+          <div class="w-full max-w-sm bg-[#1E293B]/70 border border-slate-800/80 rounded-3xl p-4 text-left backdrop-blur-md space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">DDT SPU Curriculum</span>
+              <span class="w-2 h-2 rounded-full bg-[#00C473] animate-ping"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-slate-900/50 p-3 rounded-2xl border border-slate-800/40">
+                <span class="text-[9px] text-slate-400 block font-semibold">เป้าหมายหลักสูตร</span>
+                <span class="text-xs font-bold text-white">133 หน่วยกิต</span>
+              </div>
+              <div class="bg-slate-900/50 p-3 rounded-2xl border border-slate-800/40">
+                <span class="text-[9px] text-slate-400 block font-semibold">เกณฑ์จบเกียรตินิยม</span>
+                <span class="text-xs font-bold text-amber-400">GPA ≥ 3.75</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Application CTA -->
+        <div class="space-y-4 pb-4">
+          <button onclick="dismissWelcomeScreen()" class="w-full bg-[#00C473] hover:bg-[#00C473]/90 active:scale-95 text-slate-950 font-extrabold py-4 rounded-2xl text-center shadow-lg shadow-emerald-500/25 transition-all font-display tracking-wide text-sm">
+            เริ่มต้นใช้งานระบบ / GET STARTED
+          </button>
+          <p class="text-center text-[10px] text-slate-500">
+            ระบบจัดเก็บประวัติอัตโนมัติร่วมกับระบบจำลอง Supabase Auth
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== HEADER BAR (For Internal Screens) ==================== -->
+      <header id="main-header" class="hidden bg-gradient-to-br from-[#111827] to-[#1F2937] text-white pt-5 pb-5 px-5 rounded-b-[2.5rem] shadow-xl sticky top-0 z-40 transition-all">
+        <div class="flex justify-between items-center mb-4">
+          <div class="flex items-center space-x-3">
+            <!-- Thumbnail A+ Grade Logo -->
+            <div class="bg-white p-1 rounded-xl w-9 h-9 flex items-center justify-center shadow-md">
+              <img src="image_0c833e.png" alt="DDT A+ Thumbnail" class="w-7 h-7 object-contain" onerror="this.src='https://placehold.co/40x40/ffffff/e11d48?text=A%2B'">
+            </div>
+            <div>
+              <span class="text-[9px] font-extrabold tracking-widest text-[#00C473] uppercase block font-display leading-none">SPU Digital Design</span>
+              <h1 class="text-md font-black tracking-tight leading-none font-display mt-0.5">DDT TRACKER</h1>
+            </div>
+          </div>
+          
+          <button onclick="switchView('settings')" class="flex items-center space-x-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-full transition active:scale-95">
+            <div class="w-4 h-4 bg-emerald-400 rounded-full flex items-center justify-center text-[9px] text-slate-950 font-bold">ST</div>
+            <span class="text-[10px] font-semibold text-slate-200">สปู</span>
+          </button>
+        </div>
+        
+        <!-- Top Overview Widget inside the main screen header -->
+        <div class="bg-gradient-to-tr from-[#00C473] to-[#05E087] rounded-3xl p-4 text-slate-950 shadow-md relative overflow-hidden">
+          <div class="grid grid-cols-3 gap-1 text-center relative z-10">
+            <div class="py-1">
+              <span class="text-[9px] text-slate-900/60 block font-bold uppercase tracking-wider">GPA รวม</span>
+              <span id="top-gpa" class="text-2xl font-black font-display text-slate-950">0.00</span>
+            </div>
+            <div class="border-x border-slate-950/10 py-1">
+              <span class="text-[9px] text-slate-900/60 block font-bold uppercase tracking-wider">หน่วยกิตที่ได้</span>
+              <span id="top-credits" class="text-lg font-bold font-display text-slate-950">0/133</span>
+            </div>
+            <div class="flex flex-col justify-center items-center py-1">
+              <span class="text-[9px] text-slate-900/60 block font-bold uppercase tracking-wider">เกียรตินิยม</span>
+              <span id="top-honor" class="text-[9px] font-extrabold bg-slate-950 text-white py-0.5 px-2 rounded-full mt-0.5">ไม่มี</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE VIEWPORT -->
+      <main class="flex-1 overflow-y-auto px-5 py-5 pb-32 no-scrollbar">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <div id="view-dashboard" class="view-container hidden space-y-5">
+          
+          <!-- Student Bio Widget -->
+          <div class="bg-white p-4 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
+            <div class="space-y-0.5">
+              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">ยินดีต้อนรับกลับมา</p>
+              <h2 class="text-sm font-extrabold text-slate-800">นักศึกษาออกแบบดิจิทัลและเทคโนโลยี</h2>
+            </div>
+            <span class="text-[10px] bg-[#E6FFF4] text-[#00C473] font-extrabold px-2.5 py-1 rounded-full">ACTIVE</span>
+          </div>
+
+          <!-- Samsung-Style Icon Quick Actions Tiles Grid (Requested) -->
+          <section class="space-y-3">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 font-display">
+              <i data-lucide="grid" class="w-4 h-4 text-[#00C473]"></i>
+              เมนูหลักและการจัดการด่วน
+            </h3>
+            
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <!-- Item 1: Checklist -->
+              <button onclick="switchView('curriculum')" class="bg-white p-2.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-between h-24 active:scale-95 transition shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-[#00C473] shrink-0">
+                  <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[9px] font-bold text-slate-700 font-display leading-tight py-1">เช็คหลักสูตร</span>
+              </button>
+              
+              <!-- Item 2: Add Grade -->
+              <button onclick="openAddSubjectModal()" class="bg-white p-2.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-between h-24 active:scale-95 transition shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 shrink-0">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[9px] font-bold text-slate-700 font-display leading-tight py-1">เพิ่มวิชา</span>
+              </button>
+              
+              <!-- Item 3: Honor Analysis -->
+              <button onclick="switchView('settings')" class="bg-white p-2.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-between h-24 active:scale-95 transition shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 shrink-0">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[9px] font-bold text-slate-700 font-display leading-tight py-1">เกียรตินิยม</span>
+              </button>
+              
+              <!-- Item 4: Course Manager -->
+              <button onclick="switchView('courses')" class="bg-white p-2.5 rounded-2xl border border-slate-100 flex flex-col items-center justify-between h-24 active:scale-95 transition shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-purple-500 shrink-0">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[9px] font-bold text-slate-700 font-display leading-tight py-1">วิชาของฉัน</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Predict Honors Checklist Card -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 font-display">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-500"></i>
+              การคาดการณ์สิทธิ์รับเกียรตินิยม
+            </h3>
+            <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-semibold text-slate-600">สิทธิ์เกียรตินิยมปัจจุบัน:</span>
+                <span id="dash-predicted-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-display">ไม่มี</span>
+              </div>
+              
+              <div class="space-y-2 pt-2 border-t border-slate-200/60">
+                <div class="flex justify-between text-xs">
+                  <span class="flex items-center gap-1.5 text-slate-500">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-slate-400"></i> ไม่เคยติดเกรด F
+                  </span>
+                  <span id="rule-no-f" class="font-bold text-emerald-600">ผ่าน</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="flex items-center gap-1.5 text-slate-500">
+                    <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i> จบภายในเวลา 4 ปี
+                  </span>
+                  <span id="rule-time" class="font-bold text-emerald-600">ผ่าน</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="flex items-center gap-1.5 text-slate-500">
+                    <i data-lucide="repeat" class="w-4 h-4 text-slate-400"></i> ไม่เคยลงทะเบียนเรียนซ้ำ
+                  </span>
+                  <span id="rule-no-repeat" class="font-bold text-emerald-600">ผ่าน</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- GPA Trend Chart -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 font-display">
+                <i data-lucide="trending-up" class="w-4 h-4 text-emerald-500"></i>
+                สถิติแนวโน้มผลการเรียนเฉลี่ย
+              </h3>
+              <span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">GPA รายเทอม</span>
+            </div>
+            <div class="h-36 w-full relative">
+              <canvas id="dashboardChart"></canvas>
+            </div>
+          </section>
+
+          <!-- Quick Action Banner -->
+          <section class="bg-gradient-to-br from-[#111827] to-[#1F2937] text-white p-4 rounded-3xl shadow-md flex items-center justify-between">
+            <div class="space-y-0.5 pr-2">
+              <h4 class="text-xs font-bold font-display text-[#00C473]">วิเคราะห์โครงสร้างวิชาที่ขาดอยู่</h4>
+              <p class="text-[10px] text-slate-400">ตรวจเช็ครายวิชาบังคับและเลือกตามโครงสร้าง 133 นก.</p>
+            </div>
+            <button onclick="switchView('curriculum')" class="bg-[#00C473] hover:bg-emerald-400 text-slate-950 p-2.5 rounded-full transition active:scale-95 shadow-lg shadow-emerald-500/20">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </section>
+        </div>
+
+        <!-- ==================== VIEW 2: CURRICULUM CHECKLIST ==================== -->
+        <div id="view-curriculum" class="view-container hidden space-y-5">
+          <div class="space-y-0.5">
+            <span class="text-xs font-bold text-[#00C473] uppercase font-display">Curriculum Checklist</span>
+            <h2 class="text-lg font-black text-slate-800">ตรวจสอบวิชาหลักสูตร DDT</h2>
+            <p class="text-[11px] text-slate-500 leading-normal">
+              เปรียบเทียบประวัติเรียนกับหน่วยกิตของหลักสูตร เพื่อค้นหารายวิชาที่คุณยังขาดและยังไม่ได้ลงทะเบียนเรียน
+            </p>
+          </div>
+
+          <!-- Major Required (52 Credits) -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider font-display">วิชาชีพบังคับ (52 หน่วยกิต)</h3>
+                <p class="text-[9px] text-slate-400">วิชาหลักเฉพาะทาง DDT ที่ต้องผ่านครบทุกวิชา</p>
+              </div>
+              <span id="curric-req-progress" class="text-[11px] font-black bg-emerald-50 text-[#00C473] py-1 px-2.5 rounded-full">0/52 นก.</span>
+            </div>
+
+            <!-- Dynamic Required Subjects populated by JS -->
+            <div id="curric-req-list" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
+          </section>
+
+          <!-- Major Electives (15 Credits) -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider font-display">วิชาชีพเลือก (15 หน่วยกิต)</h3>
+                <p class="text-[9px] text-slate-400">เลือกวิชาเฉพาะกลุ่มงานเทคโนโลยีที่สนใจ</p>
+              </div>
+              <span id="curric-ele-progress" class="text-[11px] font-black bg-blue-50 text-blue-600 py-1 px-2.5 rounded-full">0/15 นก.</span>
+            </div>
+
+            <!-- Dynamic Elective Subjects populated by JS -->
+            <div id="curric-ele-list" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
+          </section>
+
+          <!-- Summary Category Breakdown (GE, CORE, FREE) -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-4">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider font-display">สรุปความคืบหน้าภาพรวม</h3>
+            
+            <div class="space-y-3">
+              <!-- GE -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-bold text-slate-700">1. หมวดศึกษาทั่วไป (GE)</span>
+                  <span id="summary-ge-txt" class="text-slate-400">0/33 นก.</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                  <div id="summary-ge-bar" class="bg-indigo-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- CORE -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-bold text-slate-700">2. กลุ่มวิชาแกน</span>
+                  <span id="summary-core-txt" class="text-slate-400">0/27 นก.</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                  <div id="summary-core-bar" class="bg-teal-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- FREE -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-bold text-slate-700">3. หมวดวิชาเลือกเสรี</span>
+                  <span id="summary-free-txt" class="text-slate-400">0/6 นก.</span>
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                  <div id="summary-free-bar" class="bg-purple-500 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== VIEW 3: MY COURSES ==================== -->
+        <div id="view-courses" class="view-container hidden space-y-4">
+          <div class="flex justify-between items-center">
+            <div class="space-y-0.5">
+              <span class="text-xs font-bold text-[#00C473] uppercase font-display">Course Manager</span>
+              <h2 class="text-lg font-black text-slate-800">จัดการประวัติผลเรียน</h2>
+            </div>
+            
+            <button onclick="openAddSubjectModal()" class="bg-[#00C473] hover:bg-emerald-400 text-slate-950 text-[11px] font-bold py-2 px-3.5 rounded-xl flex items-center gap-1 shadow-md shadow-emerald-500/10 active:scale-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> เพิ่มวิชา
+            </button>
+          </div>
+
+          <!-- Horizontal Scroll Term Selector -->
+          <div class="flex overflow-x-auto pb-1.5 gap-1.5 no-scrollbar scroll-smooth">
+            <button onclick="setTermFilter('all')" id="tab-all" class="term-tab px-3 py-1.5 rounded-full text-xs font-bold bg-[#00C473] text-slate-950 whitespace-nowrap shadow-sm">ทั้งหมด</button>
+            <button onclick="setTermFilter('Y1S1')" id="tab-Y1S1" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 1/1</button>
+            <button onclick="setTermFilter('Y1S2')" id="tab-Y1S2" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 1/2</button>
+            <button onclick="setTermFilter('Y2S1')" id="tab-Y2S1" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 2/1</button>
+            <button onclick="setTermFilter('Y2S2')" id="tab-Y2S2" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 2/2</button>
+            <button onclick="setTermFilter('Y3S1')" id="tab-Y3S1" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 3/1</button>
+            <button onclick="setTermFilter('Y3S2')" id="tab-Y3S2" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 3/2</button>
+            <button onclick="setTermFilter('Y4S1')" id="tab-Y4S1" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 4/1</button>
+            <button onclick="setTermFilter('Y4S2')" id="tab-Y4S2" class="term-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-sm">ปี 4/2</button>
+          </div>
+
+          <!-- Render list dynamically -->
+          <div id="subjects-container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- ==================== VIEW 4: SETTINGS ==================== -->
+        <div id="view-settings" class="view-container hidden space-y-5">
+          <div class="space-y-0.5">
+            <span class="text-xs font-bold text-[#00C473] uppercase font-display">Application Settings</span>
+            <h2 class="text-lg font-black text-slate-800">การตั้งค่าและการซิงค์</h2>
+          </div>
+
+          <!-- Supabase Auth Status widget -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <div class="flex items-center space-x-3 pb-2.5 border-b border-slate-100">
+              <div class="bg-emerald-50 text-[#00C473] p-2 rounded-2xl">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest leading-none">Supabase Account</h4>
+                <p class="text-xs font-black text-slate-800 mt-1">student.ddt@spu.ac.th</p>
+              </div>
+            </div>
+            
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between items-center text-slate-600">
+                <span>สถานะผู้ใช้งาน:</span>
+                <span class="font-bold text-[#00C473] flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> เข้าสู่ระบบแล้ว
+                </span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600">
+                <span>Supabase UID:</span>
+                <span class="font-mono text-[9px] text-slate-400">usr_9a2b4c8e1d7f3c90</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Honors Calculation Config -->
+          <section class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider font-display">เงื่อนไขการจบการศึกษา</h3>
+            
+            <div class="space-y-3 text-xs text-slate-600">
+              <label class="flex items-start space-x-3 p-1.5 hover:bg-slate-50 rounded-xl transition">
+                <input type="checkbox" id="sett-four-years" checked onchange="updateSettings()" class="w-4 h-4 text-[#00C473] border-slate-300 rounded focus:ring-emerald-500 mt-0.5">
+                <div>
+                  <span class="font-bold text-slate-700 block">สำเร็จการศึกษาในเวลา 4 ปี</span>
+                  <span class="text-[10px] text-slate-400">รักษาคุณสมบัติระยะเวลาปกติของสถาบัน</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- Reset / Database Cleansing -->
+          <section class="bg-rose-50/40 rounded-3xl border border-rose-100 p-4 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold text-rose-500 uppercase tracking-wider font-display">พื้นที่อันตราย (Danger Zone)</h3>
+            <p class="text-[11px] text-rose-600/80 leading-normal">
+              การคืนค่าระบบจะล้างรายชื่อวิชาทั้งหมดในบันทึก แล้วกลับไปเป็นวิชาจำลองมาตรฐานของหลักสูตร DDT สปู
+            </p>
+            <button onclick="resetAppDatabase()" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-2xl text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-rose-600/10">
+              <i data-lucide="refresh-ccw" class="w-4 h-4"></i> คืนค่าระบบและเริ่มใหม่
+            </button>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- NAVIGATION PERSISTENT BAR -->
+      <nav id="nav-bar" class="hidden absolute bottom-10 inset-x-0 bg-white/95 backdrop-blur-md border border-slate-100/50 py-3 px-6 justify-between items-center z-40 shadow-2xl rounded-t-3xl">
+        <button id="nav-dashboard" onclick="switchView('dashboard')" class="flex flex-col items-center space-y-1 text-[#00C473] flex-1">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="text-[9px] font-extrabold font-display leading-none">หน้าหลัก</span>
+        </button>
+        
+        <button id="nav-curriculum" onclick="switchView('curriculum')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 flex-1">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span class="text-[9px] font-extrabold font-display leading-none">เช็คหลักสูตร</span>
+        </button>
+        
+        <button id="nav-courses" onclick="switchView('courses')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 flex-1">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+          <span class="text-[9px] font-extrabold font-display leading-none">วิชาเรียน</span>
+        </button>
+        
+        <button id="nav-settings" onclick="switchView('settings')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 flex-1">
+          <i data-lucide="sliders" class="w-5 h-5"></i>
+          <span class="text-[9px] font-extrabold font-display leading-none">ตั้งค่า</span>
+        </button>
+      </nav>
+
+      <!-- Samsung Galaxy Classic 3-Button Navigation Bar Simulation (Requested) -->
+      <div class="absolute bottom-0 inset-x-0 h-10 bg-[#0F172A] border-t border-slate-800/40 flex justify-around items-center px-12 z-50 text-slate-400 text-xs">
+        <!-- Recents Key -->
+        <button onclick="switchView('dashboard')" class="hover:text-white active:scale-90 transition p-2">
+          <span class="font-extrabold tracking-tighter text-sm">|||</span>
+        </button>
+        <!-- Home Key -->
+        <button onclick="switchView('dashboard')" class="hover:text-white active:scale-90 transition flex items-center justify-center p-2">
+          <div class="w-3.5 h-3.5 border-2 border-slate-400 rounded-sm"></div>
+        </button>
+        <!-- Back Key -->
+        <button onclick="dismissWelcomeScreen()" class="hover:text-white active:scale-90 transition flex items-center justify-center p-2">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MODAL POPUP FOR ADDING/EDITING COURSES -->
+    <div id="subject-modal" class="hidden fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-sm rounded-t-[2.5rem] sm:rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl max-h-[80vh] overflow-y-auto no-scrollbar">
+        <div class="flex justify-between items-center">
+          <h3 id="modal-title" class="text-md font-black text-slate-800 font-display">เพิ่มรายวิชาเรียน</h3>
+          <button onclick="closeSubjectModal()" class="text-slate-400 hover:text-slate-600 bg-slate-100 p-1.5 rounded-full">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="subject-form" onsubmit="handleSubjectSubmit(event)" class="space-y-3.5">
+          <input type="hidden" id="form-id">
+          
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">รหัสวิชา</label>
+            <input type="text" id="form-code" placeholder="เช่น DDT201" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30 focus:border-[#00C473]">
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ชื่อวิชา</label>
+            <input type="text" id="form-name" placeholder="เช่น การออกแบบและพัฒนาอินเตอร์แอคทีฟ" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30 focus:border-[#00C473]">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">หน่วยกิต</label>
+              <select id="form-credits" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30">
+                <option value="3">3 หน่วยกิต</option>
+                <option value="2">2 หน่วยกิต</option>
+                <option value="1">1 หน่วยกิต</option>
+                <option value="4">4 หน่วยกิต</option>
+                <option value="6">6 หน่วยกิต</option>
+                <option value="15">15 หน่วยกิต</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">เกรดที่ได้รับ</label>
+              <select id="form-grade" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30">
+                <option value="A">A (4.0)</option>
+                <option value="B+">B+ (3.5)</option>
+                <option value="B">B (3.0)</option>
+                <option value="C+">C+ (2.5)</option>
+                <option value="C">C (2.0)</option>
+                <option value="D+">D+ (1.5)</option>
+                <option value="D">D (1.0)</option>
+                <option value="F">F (0.0)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ภาคเรียน</label>
+              <select id="form-term" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30">
+                <option value="Y1S1">ปี 1 เทอม 1</option>
+                <option value="Y1S2">ปี 1 เทอม 2</option>
+                <option value="Y2S1">ปี 2 เทอม 1</option>
+                <option value="Y2S2">ปี 2 เทอม 2</option>
+                <option value="Y3S1">ปี 3 เทอม 1</option>
+                <option value="Y3S2">ปี 3 เทอม 2</option>
+                <option value="Y4S1">ปี 4 เทอม 1</option>
+                <option value="Y4S2">ปี 4 เทอม 2</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">หมวดวิชาหลัก</label>
+              <select id="form-category" onchange="handleCategoryChange()" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30">
+                <option value="MAJOR">วิชาเฉพาะ (DDT)</option>
+                <option value="GE">ศึกษาทั่วไป (GE)</option>
+                <option value="CORE">วิชาแกน</option>
+                <option value="FREE">เลือกเสรี</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Subcategory Dropdown container -->
+          <div id="sub-cat-container">
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">กลุ่มวิชาย่อย</label>
+            <select id="form-sub-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#00C473]/30">
+              <!-- populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Repeats course config -->
+          <div class="flex items-start space-x-2.5 pt-1">
+            <input type="checkbox" id="form-is-repeat" class="w-4 h-4 text-[#00C473] border-slate-300 rounded focus:ring-[#00C473] mt-0.5">
+            <label for="form-is-repeat" class="text-[11px] text-slate-500 leading-tight">วิชานี้เป็นวิชาที่ลงทะเบียนเรียนซ้ำ (ส่งผลต่อคุณสมบัติเกียรตินิยม)</label>
+          </div>
+
+          <button type="submit" class="w-full bg-[#00C473] hover:bg-emerald-400 text-slate-950 font-bold py-3.5 rounded-2xl text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-rose-600/10">บันทึกข้อมูลวิชา</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Standard Curriculum checklist mappings for DDT program verification
+    const majorCurriculumChecklist = {
+      // 52 Credits Required (ชีพบังคับ)
+      required: [
+        { code: 'DDT102', name: 'หลักการออกแบบทัศนศิลป์และองค์ประกอบดิจิทัล', credits: 3 },
+        { code: 'DDT201', name: 'การออกแบบอินเตอร์เฟสและประสบการณ์ผู้ใช้ (UI/UX)', credits: 3 },
+        { code: 'DDT203', name: 'โมเดลสามมิติและดิจิทัลแอสเซทสำหรับการออกแบบ', credits: 3 },
+        { code: 'DDT204', name: 'การออกแบบโมชันกราฟิกและสื่อภาพเคลื่อนไหว', credits: 3 },
+        { code: 'DDT205', name: 'การพัฒนาและออกแบบอินเตอร์แอคทีฟแอปมือถือ', credits: 3 },
+        { code: 'DDT301', name: 'สถาปัตยกรรมสารสนเทศและการวิจัยผู้ใช้', credits: 3 },
+        { code: 'DDT302', name: 'การออกแบบสื่อสังคมและการสร้างตราผลิตภัณฑ์', credits: 3 },
+        { code: 'DDT303', name: 'เครื่องมือและวิศวกรรมความจริงเสมือน (VR/AR)', credits: 3 },
+        { code: 'DDT304', name: 'การจัดการโครงการออกแบบและผลิตภัณฑ์ดิจิทัล', credits: 3 },
+        { code: 'DDT305', name: 'สัมมนาการออกแบบผลิตภัณฑ์ดิจิทัลและเทคโนโลยี', credits: 1 },
+        { code: 'DDT401', name: 'ศิลปะนิพนธ์และโครงการนวัตกรรมการออกแบบดิจิทัล', credits: 6 },
+        { code: 'DDT402', name: 'การเตรียมความพร้อมสหกิจศึกษาด้านการออกแบบดิจิทัล', credits: 1 },
+        { code: 'DDT403', name: 'สหกิจศึกษาทางเทคโนโลยีและสื่อนวัตกรรม', credits: 15 }
+      ],
+      // 15 Credits Elective (ชีพเลือก)
+      elective: [
+        { code: 'DDT207', name: 'หลักการออกแบบและพัฒนาเกมส์เพื่อธุรกิจดิจิทัล', credits: 3 },
+        { code: 'DDT308', name: 'การแสดงภาพจำลองด้วยดิจิทัลและแอนิเมชันขั้นสูง', credits: 3 },
+        { code: 'DDT309', name: 'การออกแบบและประดิษฐ์ตัวอักษรเพื่อสื่อดิจิทัล', credits: 3 },
+        { code: 'DDT310', name: 'การถ่ายภาพและงานสร้างสรรค์ภาพถ่ายระดับมืออาชีพ', credits: 3 },
+        { code: 'DDT311', name: 'ปัญญาประดิษฐ์เพื่อการสร้างสรรค์สื่อและการออกแบบ', credits: 3 },
+        { code: 'DDT312', name: 'การเขียนโค้ดเพื่อการสร้างสรรค์ศิลปะดิจิทัลเชิงตอบโต้', credits: 3 }
+      ]
+    };
+
+    // Standard Default Saved Subjects (Starting mock student history)
+    const defaultDdtSubjects = [
+      // Year 1 Semester 1
+      { id: '1', code: 'DDT101', name: 'ความรู้เบื้องต้นเกี่ยวกับการออกแบบและเทคโนโลยีสร้างสรรค์', credits: 3, grade: 'A', term: 'Y1S1', category: 'CORE', isRepeat: false },
+      { id: '2', code: 'THA101', name: 'ภาษาไทยเพื่อการสื่อสารสื่อดิจิทัล', credits: 3, grade: 'B+', term: 'Y1S1', category: 'GE', subCategory: 'GE_TH', isRepeat: false },
+      { id: '3', code: 'ENG101', name: 'ภาษาอังกฤษเพื่อนักออกแบบเทคโนโลยี', credits: 3, grade: 'B', term: 'Y1S1', category: 'GE', subCategory: 'GE_EN', isRepeat: false },
+      { id: '4', code: 'SCI102', name: 'วิทยาศาสตร์และสิ่งแวดล้อมดิจิทัลล้ำสมัย', credits: 3, grade: 'A', term: 'Y1S1', category: 'GE', subCategory: 'GE_SCI', isRepeat: false },
+      { id: '5', code: 'MAT101', name: 'คณิตศาสตร์สำหรับการคำนวณและคอมพิวเตอร์กราฟิก', credits: 3, grade: 'A', term: 'Y1S1', category: 'GE', subCategory: 'GE_MATH', isRepeat: false },
+      
+      // Year 1 Semester 2
+      { id: '6', code: 'DDT102', name: 'หลักการออกแบบทัศนศิลป์และองค์ประกอบดิจิทัล', credits: 3, grade: 'A', term: 'Y1S2', category: 'MAJOR', subCategory: 'MAJOR_REQ', isRepeat: false },
+      { id: '7', code: 'DDT103', name: 'กระบวนการคิดเชิงออกแบบและนวัตกรรมสร้างสรรค์', credits: 3, grade: 'B+', term: 'Y1S2', category: 'CORE', isRepeat: false },
+      { id: '8', code: 'ENG102', name: 'ภาษาอังกฤษเชิงวิชาชีพสื่อและการออกแบบ', credits: 3, grade: 'B', term: 'Y1S2', category: 'GE', subCategory: 'GE_EN', isRepeat: false },
+      { id: '9', code: 'SOC105', name: 'การเป็นพลเมืองดิจิทัลและกฎหมายเทคโนโลยี', credits: 3, grade: 'A', term: 'Y1S2', category: 'GE', subCategory: 'GE_SOC', isRepeat: false },
+      { id: '10', code: 'HUM106', name: 'จิตวิทยาผู้ใช้และจริยธรรมนักออกแบบสากล', credits: 3, grade: 'A', term: 'Y1S2', category: 'GE', subCategory: 'GE_HUM', isRepeat: false },
+      
+      // Year 2 Semester 1
+      { id: '11', code: 'DDT201', name: 'การออกแบบอินเตอร์เฟสและประสบการณ์ผู้ใช้ (UI/UX)', credits: 3, grade: 'B+', term: 'Y2S1', category: 'MAJOR', subCategory: 'MAJOR_REQ', isRepeat: false },
+      { id: '12', code: 'DDT202', name: 'เทคโนโลยี Front-End และเครื่องมือสร้างสรรค์เว็บ', credits: 3, grade: 'C+', term: 'Y2S1', category: 'CORE', isRepeat: false },
+      { id: '13', code: 'DDT203', name: 'โมเดลสามมิติและดิจิทัลแอสเซทสำหรับการออกแบบ', credits: 3, grade: 'A', term: 'Y2S1', category: 'MAJOR', subCategory: 'MAJOR_REQ', isRepeat: false },
+      { id: '14', code: 'DDT204', name: 'การออกแบบโมชันกราฟิกและสื่อภาพเคลื่อนไหว', credits: 3, grade: 'B', term: 'Y2S1', category: 'MAJOR', subCategory: 'MAJOR_REQ', isRepeat: false },
+
+      // Year 2 Semester 2
+      { id: '15', code: 'DDT205', name: 'การพัฒนาและออกแบบอินเตอร์แอคทีฟแอปมือถือ', credits: 3, grade: 'A', term: 'Y2S2', category: 'MAJOR', subCategory: 'MAJOR_REQ', isRepeat: false },
+      { id: '16', code: 'DDT206', name: 'วิทยาการข้อมูลและการนำเสนอด้วยภาพเชิงการออกแบบ', credits: 3, grade: 'C', term: 'Y2S2', category: 'CORE', isRepeat: false },
+      { id: '17', code: 'DDT207', name: 'หลักการออกแบบและพัฒนาเกมส์เพื่อธุรกิจดิจิทัล', credits: 3, grade: 'A', term: 'Y2S2', category: 'MAJOR', subCategory: 'MAJOR_ELE', isRepeat: false },
+    ];
+
+    const gradeWeights = {
+      'A': 4.0, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0, 'D+': 1.5, 'D': 1.0, 'F': 0.0
+    };
+
+    let subjects = [...defaultDdtSubjects];
+    let currentFilter = 'all';
+    let expectedFinishInFourYears = true;
+    let chartInstance = null;
+
+    // Load DB from local session
+    if (localStorage.getItem('ddt_subjects_v2')) {
+      try {
+        subjects = JSON.parse(localStorage.getItem('ddt_subjects_v2'));
+      } catch (e) {
+        subjects = [...defaultDdtSubjects];
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem('ddt_subjects_v2', JSON.stringify(subjects));
+    }
+
+    // Dismiss Welcome Screen (Samsung Slide-Up animation)
+    function dismissWelcomeScreen() {
+      const welcome = document.getElementById('view-welcome');
+      
+      welcome.style.transform = 'translateY(-100%)';
+      welcome.style.opacity = '0';
+      
+      setTimeout(() => {
+        welcome.classList.add('hidden');
+        document.getElementById('main-header').classList.remove('hidden');
+        document.getElementById('nav-bar').classList.remove('hidden');
+        document.getElementById('nav-bar').classList.add('flex');
+        
+        // Show main dashboard view
+        switchView('dashboard');
+      }, 250);
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-container').forEach(el => {
+        if (el.id !== 'view-welcome') {
+          el.classList.add('hidden');
+        }
+      });
+      
+      const targetView = document.getElementById(`view-${viewId}`);
+      if (targetView) {
+        targetView.classList.remove('hidden');
+      }
+
+      // Format footer tabs appropriately
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('text-[#00C473]');
+        btn.classList.add('text-slate-400');
+      });
+      
+      const navBtn = document.getElementById(`nav-${viewId}`);
+      if (navBtn) {
+        navBtn.classList.add('text-[#00C473]');
+        navBtn.classList.remove('text-slate-400');
+      }
+
+      if (viewId === 'dashboard') {
+        setTimeout(initDashboardChart, 50);
+      }
+      scrollToTop();
+    }
+
+    function scrollToTop() {
+      document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle form changes dynamically based on major categories selected
+    function handleCategoryChange() {
+      const category = document.getElementById('form-category').value;
+      const subContainer = document.getElementById('sub-cat-container');
+      const subSelect = document.getElementById('form-sub-category');
+      
+      subSelect.innerHTML = '';
+      if (category === 'GE') {
+        subContainer.classList.remove('hidden');
+        subSelect.innerHTML = `
+          <option value="GE_TH">กลุ่มภาษาไทย (ไม่น้อยกว่า 3 นก.)</option>
+          <option value="GE_EN">กลุ่มภาษาต่างประเทศ (ไม่น้อยกว่า 6 นก.)</option>
+          <option value="GE_SCI">กลุ่มวิทยาศาสตร์ (ไม่น้อยกว่า 3 นก.)</option>
+          <option value="GE_MATH">กลุ่มคณิตศาสตร์ (ไม่น้อยกว่า 3 นก.)</option>
+          <option value="GE_SOC">กลุ่มสังคมศาสตร์ (ไม่น้อยกว่า 3 นก.)</option>
+          <option value="GE_HUM">กลุ่มมนุษยศาสตร์ (ไม่น้อยกว่า 3 นก.)</option>
+        `;
+      } else if (category === 'MAJOR') {
+        subContainer.classList.remove('hidden');
+        subSelect.innerHTML = `
+          <option value="MAJOR_REQ">กลุ่มวิชาชีพบังคับ (52 หน่วยกิต)</option>
+          <option value="MAJOR_ELE">กลุ่มวิชาชีพเลือก (15 หน่วยกิต)</option>
+        `;
+      } else {
+        subContainer.classList.add('hidden');
+      }
+    }
+
+    function updateDashboardData() {
+      let totalWeightedScore = 0;
+      let totalGPAUnits = 0;
+      let totalPassedUnits = 0;
+      let containsFGrade = false;
+      let containsRepeats = false;
+
+      let units = {
+        GE: 0, CORE: 0, MAJOR: 0, FREE: 0,
+        GE_TH: 0, GE_EN: 0, GE_SCI: 0, GE_MATH: 0, GE_SOC: 0, GE_HUM: 0,
+        MAJOR_REQ: 0, MAJOR_ELE: 0
+      };
+
+      subjects.forEach(sub => {
+        const wt = gradeWeights[sub.grade];
+        const cred = Number(sub.credits);
+
+        totalWeightedScore += (wt * cred);
+        totalGPAUnits += cred;
+
+        if (sub.grade !== 'F') {
+          totalPassedUnits += cred;
+          if (sub.category === 'GE') {
+            units.GE += cred;
+            if (sub.subCategory) units[sub.subCategory] += cred;
+          } else if (sub.category === 'CORE') {
+            units.CORE += cred;
+          } else if (sub.category === 'MAJOR') {
+            units.MAJOR += cred;
+            if (sub.subCategory) units[sub.subCategory] += cred;
+          } else if (sub.category === 'FREE') {
+            units.FREE += cred;
+          }
+        } else {
+          containsFGrade = true;
+        }
+
+        if (sub.isRepeat) {
+          containsRepeats = true;
+        }
+      });
+
+      const overallGPA = totalGPAUnits > 0 ? (totalWeightedScore / totalGPAUnits) : 0;
+
+      // Update Header widgets
+      document.getElementById('top-gpa').innerText = overallGPA.toFixed(2);
+      document.getElementById('top-credits').innerText = `${totalPassedUnits}/133`;
+
+      // Determine predicted honor
+      let honorsText = 'ไม่มี';
+      if (!containsFGrade && !containsRepeats && expectedFinishInFourYears) {
+        if (overallGPA >= 3.75) honorsText = 'เกียรตินิยมอันดับ 1';
+        else if (overallGPA >= 3.25) honorsText = 'เกียรตินิยมอันดับ 2';
+      }
+      document.getElementById('top-honor').innerText = honorsText;
+      document.getElementById('dash-predicted-badge').innerText = honorsText;
+
+      // Colorize honors text badges
+      const b = document.getElementById('dash-predicted-badge');
+      if (honorsText === 'เกียรตินิยมอันดับ 1') {
+        b.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-amber-500 text-white font-display';
+      } else if (honorsText === 'เกียรตินิยมอันดับ 2') {
+        b.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-blue-500 text-white font-display';
+      } else {
+        b.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-slate-200 text-slate-600 font-display';
+      }
+
+      // Update rules validation elements on Dashboard
+      updateRuleLabel('rule-no-f', !containsFGrade);
+      updateRuleLabel('rule-time', expectedFinishInFourYears);
+      updateRuleLabel('rule-no-repeat', !containsRepeats);
+
+      // Render checklists
+      renderCurriculumChecklists(units);
+
+      // Render My Courses view
+      renderMyCourses();
+    }
+
+    function updateRuleLabel(id, passed) {
+      const el = document.getElementById(id);
+      if (passed) {
+        el.innerText = 'ผ่าน';
+        el.className = 'font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md';
+      } else {
+        el.innerText = 'ตกเกณฑ์';
+        el.className = 'font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md';
+      }
+    }
+
+    function renderCurriculumChecklists(units) {
+      document.getElementById('curric-req-progress').innerText = `${units.MAJOR_REQ}/52 นก.`;
+      document.getElementById('curric-ele-progress').innerText = `${units.MAJOR_ELE}/15 นก.`;
+
+      // Update progress bar summary fields
+      document.getElementById('summary-ge-txt').innerText = `${units.GE}/33 นก.`;
+      document.getElementById('summary-ge-bar').style.width = `${Math.min(100, (units.GE / 33) * 100)}%`;
+
+      document.getElementById('summary-core-txt').innerText = `${units.CORE}/27 นก.`;
+      document.getElementById('summary-core-bar').style.width = `${Math.min(100, (units.CORE / 27) * 100)}%`;
+
+      document.getElementById('summary-free-txt').innerText = `${units.FREE}/6 นก.`;
+      document.getElementById('summary-free-bar').style.width = `${Math.min(100, (units.FREE / 6) * 100)}%`;
+
+      // 1. Major Required Course list mapping
+      const reqListContainer = document.getElementById('curric-req-list');
+      reqListContainer.innerHTML = '';
+      majorCurriculumChecklist.required.forEach(item => {
+        const passedSubject = subjects.find(s => s.code === item.code && s.grade !== 'F');
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl flex justify-between items-center text-xs transition-all ${passedSubject ? 'bg-emerald-50/60 border border-emerald-100' : 'bg-slate-50 border border-slate-100'}`;
+        
+        card.innerHTML = `
+          <div class="flex-1 min-w-0 pr-2">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md font-bold">${item.code}</span>
+              <span class="text-[10px] text-slate-400 font-bold">${item.credits} นก.</span>
+            </div>
+            <p class="font-semibold text-slate-700 truncate mt-1">${item.name}</p>
+          </div>
+          <div>
+            ${passedSubject ? 
+              `<span class="bg-emerald-500 text-white font-bold text-[10px] px-2.5 py-1 rounded-full">เกรด ${passedSubject.grade}</span>` : 
+              `<button onclick="addMissingSubject('${item.code}', '${escapeHtml(item.name)}', ${item.credits}, 'MAJOR_REQ')" class="text-[10px] bg-white border border-slate-200 hover:border-[#00C473] hover:text-[#00C473] text-slate-600 font-bold px-3 py-1 rounded-full transition active:scale-95 shadow-sm">เพิ่มเรียน</button>`
+            }
+          </div>
+        `;
+        reqListContainer.appendChild(card);
+      });
+
+      // 2. Major Elective Course list mapping
+      const eleListContainer = document.getElementById('curric-ele-list');
+      eleListContainer.innerHTML = '';
+      majorCurriculumChecklist.elective.forEach(item => {
+        const passedSubject = subjects.find(s => s.code === item.code && s.grade !== 'F');
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl flex justify-between items-center text-xs transition-all ${passedSubject ? 'bg-blue-50/60 border border-blue-100' : 'bg-slate-50 border border-slate-100'}`;
+        
+        card.innerHTML = `
+          <div class="flex-1 min-w-0 pr-2">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md font-bold">${item.code}</span>
+              <span class="text-[10px] text-slate-400 font-bold">${item.credits} นก.</span>
+            </div>
+            <p class="font-semibold text-slate-700 truncate mt-1">${item.name}</p>
+          </div>
+          <div>
+            ${passedSubject ? 
+              `<span class="bg-blue-500 text-white font-bold text-[10px] px-2.5 py-1 rounded-full">เกรด ${passedSubject.grade}</span>` : 
+              `<button onclick="addMissingSubject('${item.code}', '${escapeHtml(item.name)}', ${item.credits}, 'MAJOR_ELE')" class="text-[10px] bg-white border border-slate-200 hover:border-[#00C473] hover:text-[#00C473] text-slate-600 font-bold px-3 py-1 rounded-full transition active:scale-95 border border-slate-200 shadow-sm">เพิ่มเรียน</button>`
+            }
+          </div>
+        `;
+        eleListContainer.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function addMissingSubject(code, name, credits, subCat) {
+      document.getElementById('modal-title').innerText = "เพิ่มวิชาหลักสูตรด่วน";
+      document.getElementById('subject-form').reset();
+      document.getElementById('form-id').value = "";
+      
+      document.getElementById('form-code').value = code;
+      document.getElementById('form-name').value = name;
+      document.getElementById('form-credits').value = credits;
+      document.getElementById('form-category').value = 'MAJOR';
+      
+      handleCategoryChange();
+      document.getElementById('form-sub-category').value = subCat;
+      
+      document.getElementById('subject-modal').classList.remove('hidden');
+    }
+
+    function renderMyCourses() {
+      const container = document.getElementById('subjects-container');
+      container.innerHTML = '';
+
+      let filtered = subjects;
+      if (currentFilter !== 'all') {
+        filtered = subjects.filter(s => s.term === currentFilter);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 bg-white rounded-3xl border border-dashed border-slate-200 p-5">
+            <i data-lucide="book-dashed" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+            <h4 class="text-xs font-bold text-slate-600">ไม่มีรายวิชาที่ลงทะเบียนในเทอมนี้</h4>
+            <p class="text-[10px] text-slate-400 mt-1">คุณสามารถเพิ่มรายวิชาในหลักสูตรได้โดยการกดปุ่ม "เพิ่มวิชา" ด้านบน</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const termsDictionary = {
+        Y1S1: 'ปี 1/1', Y1S2: 'ปี 1/2',
+        Y2S1: 'ปี 2/1', Y2S2: 'ปี 2/2',
+        Y3S1: 'ปี 3/1', Y3S2: 'ปี 3/2',
+        Y4S1: 'ปี 4/1', Y4S2: 'ปี 4/2'
+      };
+
+      filtered.forEach(sub => {
+        const item = document.createElement('div');
+        item.className = "bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex justify-between items-center transition-all hover:shadow-md";
+        
+        let catBadgeColor = "bg-slate-100 text-slate-600";
+        if (sub.category === 'GE') catBadgeColor = "bg-indigo-50 text-indigo-700";
+        else if (sub.category === 'CORE') catBadgeColor = "bg-teal-50 text-teal-700";
+        else if (sub.category === 'MAJOR') {
+          if (sub.subCategory === 'MAJOR_REQ') catBadgeColor = "bg-emerald-50 text-emerald-700 border border-emerald-100";
+          else catBadgeColor = "bg-blue-50 text-blue-700 border border-blue-100";
+        }
+        else if (sub.category === 'FREE') catBadgeColor = "bg-purple-50 text-purple-700";
+
+        const catText = sub.category === 'MAJOR' 
+          ? (sub.subCategory === 'MAJOR_REQ' ? 'วิชาชีพบังคับ' : 'วิชาชีพเลือก')
+          : sub.category;
+
+        item.innerHTML = `
+          <div class="flex-1 min-w-0 pr-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[9px] font-mono font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">${sub.code}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${catBadgeColor}">${catText}</span>
+              ${sub.isRepeat ? '<span class="text-[9px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-bold">เรียนซ้ำ</span>' : ''}
+              ${currentFilter === 'all' ? `<span class="text-[9px] text-slate-400">${termsDictionary[sub.term]}</span>` : ''}
+            </div>
+            <h4 class="text-xs font-bold text-slate-800 truncate mt-1" title="${sub.name}">${sub.name}</h4>
+            <span class="text-[10px] text-slate-400 block mt-0.5">${sub.credits} หน่วยกิต</span>
+          </div>
+
+          <div class="flex items-center space-x-3 text-right">
+            <div class="w-9 h-9 flex items-center justify-center rounded-2xl font-black text-xs ${sub.grade === 'A' ? 'text-emerald-600 bg-emerald-50' : (sub.grade === 'F' ? 'text-rose-500 bg-rose-50' : 'text-slate-700 bg-slate-50')}">
+              ${sub.grade}
+            </div>
+            <div class="flex items-center space-x-1">
+              <button onclick="editSubject('${sub.id}')" class="text-slate-400 hover:text-emerald-500 p-1.5 rounded-lg hover:bg-slate-50 transition-all">
+                <i data-lucide="edit" class="w-4.5 h-4.5"></i>
+              </button>
+              <button onclick="deleteSubject('${sub.id}')" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-slate-50 transition-all">
+                <i data-lucide="trash-2" class="w-4.5 h-4.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Modal control events
+    function openAddSubjectModal() {
+      document.getElementById('modal-title').innerText = "เพิ่มรายวิชาเรียน";
+      document.getElementById('subject-form').reset();
+      document.getElementById('form-id').value = "";
+      
+      if (currentFilter !== 'all') {
+        document.getElementById('form-term').value = currentFilter;
+      }
+      handleCategoryChange();
+      document.getElementById('subject-modal').classList.remove('hidden');
+    }
+
+    function closeSubjectModal() {
+      document.getElementById('subject-modal').classList.add('hidden');
+    }
+
+    function editSubject(id) {
+      const sub = subjects.find(s => s.id === id);
+      if (!sub) return;
+
+      document.getElementById('modal-title').innerText = "แก้ไขข้อมูลวิชา";
+      document.getElementById('form-id').value = sub.id;
+      document.getElementById('form-code').value = sub.code;
+      document.getElementById('form-name').value = sub.name;
+      document.getElementById('form-credits').value = sub.credits;
+      document.getElementById('form-grade').value = sub.grade;
+      document.getElementById('form-term').value = sub.term;
+      document.getElementById('form-category').value = sub.category;
+
+      handleCategoryChange();
+      if (sub.category === 'GE' || sub.category === 'MAJOR') {
+        document.getElementById('form-sub-category').value = sub.subCategory || "";
+      }
+      document.getElementById('form-is-repeat').checked = sub.isRepeat || false;
+
+      document.getElementById('subject-modal').classList.remove('hidden');
+    }
+
+    function deleteSubject(id) {
+      if (confirm('ยืนยันที่จะลบวิชานี้ออกจากประวัติเรียน?')) {
+        subjects = subjects.filter(s => s.id !== id);
+        saveState();
+        updateDashboardData();
+      }
+    }
+
+    function handleSubjectSubmit(e) {
+      e.preventDefault();
+
+      const id = document.getElementById('form-id').value;
+      const code = document.getElementById('form-code').value.toUpperCase();
+      const name = document.getElementById('form-name').value;
+      const credits = Number(document.getElementById('form-credits').value);
+      const grade = document.getElementById('form-grade').value;
+      const term = document.getElementById('form-term').value;
+      const category = document.getElementById('form-category').value;
+      const subCategory = (category === 'GE' || category === 'MAJOR') ? document.getElementById('form-sub-category').value : null;
+      const isRepeat = document.getElementById('form-is-repeat').checked;
+
+      if (id) {
+        subjects = subjects.map(s => s.id === id ? { id, code, name, credits, grade, term, category, subCategory, isRepeat } : s);
+      } else {
+        subjects.push({
+          id: Date.now().toString(), code, name, credits, grade, term, category, subCategory, isRepeat
+        });
+      }
+
+      saveState();
+      updateDashboardData();
+      closeSubjectModal();
+    }
+
+    function setTermFilter(term) {
+      currentFilter = term;
+      document.querySelectorAll('.term-tab').forEach(btn => {
+        btn.className = "term-tab px-3.5 py-2 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-100 whitespace-nowrap shadow-xs";
+      });
+      document.getElementById(`tab-${term}`).className = "term-tab px-3.5 py-2 rounded-full text-xs font-medium bg-[#00C473] text-slate-950 whitespace-nowrap shadow-xs";
+      renderMyCourses();
+    }
+
+    function initDashboardChart() {
+      const ctx = document.getElementById('dashboardChart').getContext('2d');
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'เกรดเฉลี่ยเทอม (GPA)',
+            data: [],
+            borderColor: '#00C473',
+            backgroundColor: 'rgba(0, 196, 115, 0.04)',
+            borderWidth: 3.5,
+            tension: 0.3,
+            fill: true,
+            pointBackgroundColor: '#00C473',
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              min: 0, max: 4,
+              ticks: { stepSize: 1, font: { family: 'Inter', size: 10 } },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Sarabun', size: 10 } }
+            }
+          }
+        }
+      });
+      updateChartDataset();
+    }
+
+    function updateChartDataset() {
+      if (!chartInstance) return;
+
+      const termsList = ['Y1S1', 'Y1S2', 'Y2S1', 'Y2S2', 'Y3S1', 'Y3S2', 'Y4S1', 'Y4S2'];
+      const termsLabelMap = {
+        Y1S1: 'ปี 1/1', Y1S2: 'ปี 1/2', Y2S1: 'ปี 2/1', Y2S2: 'ปี 2/2',
+        Y3S1: 'ปี 3/1', Y3S2: 'ปี 3/2', Y4S1: 'ปี 4/1', Y4S2: 'ปี 4/2'
+      };
+
+      const labels = [];
+      const data = [];
+
+      termsList.forEach(t => {
+        const termSubs = subjects.filter(s => s.term === t);
+        if (termSubs.length > 0) {
+          let weighted = 0;
+          let creds = 0;
+          termSubs.forEach(s => {
+            weighted += (gradeWeights[s.grade] * Number(s.credits));
+            creds += Number(s.credits);
+          });
+          const gpa = creds > 0 ? (weighted / creds) : 0;
+          
+          labels.push(termsLabelMap[t]);
+          data.push(gpa.toFixed(2));
+        }
+      });
+
+      chartInstance.data.labels = labels;
+      chartInstance.data.datasets[0].data = data;
+      chartInstance.update();
+    }
+
+    // Config Panel Settings triggers
+    function updateSettings() {
+      expectedFinishInFourYears = document.getElementById('sett-four-years').checked;
+      updateDashboardData();
+    }
+
+    function resetAppDatabase() {
+      if (confirm('คุณต้องการรีเซ็ตแผนการเรียนและประวัติวิชาเป็นค่าเริ่มต้นใช่หรือไม่?')) {
+        subjects = [...defaultDdtSubjects];
+        saveState();
+        updateDashboardData();
+        switchView('dashboard');
+      }
+    }
+  </script>
+</body>
